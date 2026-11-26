@@ -126,13 +126,13 @@ def material_consumo_exercicio_page():
             with ui.row().classes('items-center gap-4 my-2 flex-wrap justify-center'):
                 ui.label('Exercício:').classes('text-base font-bold text-gray-700')
                 select_ano = ui.select(
-                    options=ANOS_EXERCICIO,
+                    ANOS_EXERCICIO,
                     value='2026',
                     on_change=lambda _: recarregar_tudo()
                 ).classes('w-32').props('outlined dense bg-color=white')
 
                 filtro_categoria = ui.select(
-                    options=['Todas as Categorias'] + CATEGORIAS_PADRAO,
+                    ['Todas as Categorias'] + CATEGORIAS_PADRAO,
                     value='Todas as Categorias',
                     label='Categoria',
                     on_change=lambda _: atualizar_dashboard_e_tabela()
@@ -196,8 +196,8 @@ def material_consumo_exercicio_page():
             with ui.column().classes('w-full gap-4'):
                 with ui.row().classes('w-full gap-4 flex-col sm:flex-row'):
                     cad_categoria = ui.select(
+                        CATEGORIAS_PADRAO,
                         label='Categoria do Material:',
-                        options=CATEGORIAS_PADRAO,
                         value=CATEGORIAS_PADRAO[0]
                     ).classes('w-full sm:w-1/3').props('outlined dense')
 
@@ -289,7 +289,7 @@ def material_consumo_exercicio_page():
             ui.label('Editar / Excluir Gasto').classes('text-xl font-bold mb-4 text-gray-800')
 
             edit_id = ui.input('ID').classes('hidden')
-            edit_categoria = ui.select('Categoria', options=CATEGORIAS_PADRAO).classes('w-full').props('outlined dense')
+            edit_categoria = ui.select(CATEGORIAS_PADRAO, label='Categoria').classes('w-full').props('outlined dense')
             edit_doc = ui.input('Processo / Nota / Empenho').classes('w-full').props('outlined dense')
             edit_descricao = ui.textarea('Descrição').classes('w-full').props('outlined dense autogrow rows=1')
             edit_valor = ui.input('Valor').classes('w-full').props('outlined dense')
